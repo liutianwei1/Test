@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>刘天伟 | 车载测试工程师 - Interactive Resume</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0b1b31;
+      --card: rgba(15, 29, 50, 0.78);
+      --card2: rgba(18, 39, 68, 0.92);
+      --line: rgba(94, 234, 212, 0.28);
+      --text: #e8f3ff;
+      --muted: #9fb7d1;
+      --cyan: #5eead4;
+      --blue: #60a5fa;
+      --purple: #a78bfa;
+      --green: #86efac;
+      --yellow: #fde68a;
+      --red: #fb7185;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
+      --radius: 22px;
+      --mono: "Cascadia Code", "Consolas", "SFMono-Regular", monospace;
+      --sans: "Inter", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(94, 234, 212, 0.24), transparent 26%),
+        radial-gradient(circle at 82% 16%, rgba(96, 165, 250, 0.22), transparent 28%),
+        radial-gradient(circle at 50% 100%, rgba(167, 139, 250, 0.18), transparent 32%),
+        linear-gradient(135deg, var(--bg), #09172a 48%, #050914);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.light {
+      --bg: #edf6ff;
+      --bg2: #f7fbff;
+      --card: rgba(255, 255, 255, 0.78);
+      --card2: rgba(255, 255, 255, 0.94);
+      --line: rgba(14, 116, 144, 0.22);
+      --text: #102033;
+      --muted: #516579;
+      --cyan: #0891b2;
+      --blue: #2563eb;
+      --purple: #7c3aed;
+      --green: #15803d;
+      --yellow: #a16207;
+      --red: #be123c;
+      --shadow: 0 24px 80px rgba(2, 8, 23, 0.12);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(14, 165, 233, 0.18), transparent 26%),
+        radial-gradient(circle at 82% 16%, rgba(124, 58, 237, 0.12), transparent 28%),
+        linear-gradient(135deg, #edf6ff, #ffffff 50%, #eef2ff);
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.36;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, #000, transparent 82%);
+      z-index: 0;
+    }
+
+    canvas#matrix {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      padding: 42px 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--purple));
+      box-shadow: 0 0 30px rgba(94, 234, 212, 0.45);
+      display: grid;
+      place-items: center;
+      color: #04111f;
+      font-family: var(--mono);
+      font-weight: 900;
+    }
+
+    .brand-text strong { display: block; font-size: 16px; letter-spacing: 0.5px; }
+    .brand-text span { display: block; color: var(--muted); font-size: 12px; font-family: var(--mono); }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a, .btn {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
+      text-decoration: none;
+      padding: 10px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-family: var(--sans);
+    }
+
+    nav a:hover, .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(94, 234, 212, 0.18);
+    }
+
+    .hero {
+      min-height: 540px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: stretch;
+      padding: 36px 0 44px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--card), rgba(8, 20, 36, 0.68));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.light .panel { background: linear-gradient(180deg, var(--card), rgba(255,255,255,0.66)); }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(94,234,212,0.12), transparent 28%, rgba(96,165,250,0.12) 72%, transparent);
+      pointer-events: none;
+    }
+
+    .hero-main { padding: 44px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: var(--cyan);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+      margin-bottom: 22px;
+      background: rgba(94, 234, 212, 0.07);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 5.2vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      max-width: 760px;
+    }
+
+    h1 .name {
+      display: block;
+      font-size: 0.92em;
+      color: var(--text);
+    }
+
+    h1 .glow {
+      display: block;
+      font-size: 0.82em;
+      margin-top: 8px;
+    }
+
+    .glow {
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 38px rgba(94, 234, 212, 0.1);
+    }
+
+    .role {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.5;
+    }
+
+    .typing {
+      min-height: 30px;
+      margin: 24px 0;
+      font-family: var(--mono);
+      color: var(--cyan);
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid var(--cyan);
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .contact div, .mini-card {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.055);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .contact span, .mini-card span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .contact strong, .mini-card strong { font-family: var(--mono); font-size: 14px; word-break: break-all; }
+
+    .hero-side { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .terminal {
+      background: rgba(3, 10, 20, 0.78);
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      border-radius: 18px;
+      overflow: hidden;
+      font-family: var(--mono);
+    }
+    body.light .terminal { background: rgba(238, 247, 255, 0.92); }
+    .term-top { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
+    .dot:nth-child(2) { background: var(--yellow); }
+    .dot:nth-child(3) { background: var(--green); }
+    .term-body { padding: 18px; line-height: 1.85; font-size: 13px; color: var(--muted); }
+    .term-body b { color: var(--cyan); font-weight: 600; }
+    .term-body i { color: var(--green); font-style: normal; }
+
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat { padding: 20px; border-radius: 18px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); }
+    .stat strong { display:block; font-size: 31px; color: var(--cyan); font-family: var(--mono); }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    section { padding: 36px 0; }
+    .section-title { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .section-title h2 { margin: 0; font-size: 32px; letter-spacing: -1px; }
+    .section-title p { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 13px; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 24px; min-height: 180px; }
+    .card h3 { margin: 0 0 12px; color: var(--cyan); font-size: 18px; }
+    .card p, .card li { color: var(--muted); line-height: 1.75; font-size: 14px; }
+    ul { padding-left: 18px; margin: 0; }
+
+    .timeline { position: relative; display: grid; gap: 16px; }
+    .timeline::before { content:""; position:absolute; left: 21px; top: 18px; bottom: 18px; width: 2px; background: linear-gradient(var(--cyan), var(--blue), var(--purple)); opacity: 0.65; }
+    .time-item { position: relative; padding-left: 58px; }
+    .time-dot { position:absolute; left: 10px; top: 28px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg2); border: 2px solid var(--cyan); box-shadow: 0 0 22px rgba(94,234,212,0.38); }
+    .time-card { padding: 24px; }
+    .time-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:12px; }
+    .time-head h3 { margin:0; font-size:20px; }
+    .badge { border:1px solid var(--line); border-radius:999px; padding:6px 10px; color:var(--cyan); font-family:var(--mono); font-size:12px; white-space:nowrap; background:rgba(94,234,212,0.08); }
+
+    .project-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab { opacity: 0.72; }
+    .tab.active { opacity: 1; border-color: var(--cyan); background: rgba(94,234,212,0.13); }
+    .project { display: none; padding: 26px; }
+    .project.active { display: block; animation: fadeUp .45s ease both; }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(14px);} to {opacity:1; transform:none;} }
+
+    .skill-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 18px; }
+    .radar-wrap { min-height: 380px; display:grid; place-items:center; }
+    .bars { display:grid; gap: 14px; }
+    .bar-row span { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; margin-bottom:8px; }
+    .bar { height: 11px; border-radius:999px; background: rgba(255,255,255,0.08); border:1px solid var(--line); overflow:hidden; }
+    .fill { height:100%; width:0; background: linear-gradient(90deg, var(--cyan), var(--blue)); border-radius:999px; transition: width 1.2s ease; }
+
+    .certs { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .cert { padding: 18px; text-align:center; }
+    .cert strong { color: var(--cyan); display:block; margin-bottom: 8px; }
+    .cert span { color: var(--muted); font-size: 13px; line-height:1.6; }
+
+    footer { padding: 40px 0 70px; color: var(--muted); text-align: center; font-family: var(--mono); }
+
+    .float-actions { position: fixed; right: 18px; bottom: 18px; display: grid; gap: 10px; z-index: 20; }
+    .float-actions .btn { background: var(--card2); box-shadow: var(--shadow); }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: 0.75s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    .chip-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .chip { padding: 8px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 13px; background: rgba(255,255,255,0.05); }
+    .code-line { color: var(--muted); font-family: var(--mono); font-size: 13px; line-height: 1.9; }
+    .code-line .key { color: var(--purple); }
+    .code-line .value { color: var(--green); }
+
+    @media (max-width: 900px) {
+      header { position: static; flex-direction: column; align-items: flex-start; }
+      nav { justify-content: flex-start; }
+      .hero, .skill-grid { grid-template-columns: 1fr; }
+      .cards, .certs { grid-template-columns: 1fr 1fr; }
+      .contact { grid-template-columns: 1fr; }
+      .hero-main { padding: 30px; }
+      h1 { letter-spacing: -2px; }
+    }
+
+    @media (max-width: 560px) {
+      .cards, .certs, .stats { grid-template-columns: 1fr; }
+      .section-title { align-items: flex-start; flex-direction: column; }
+      .time-head { flex-direction: column; }
+      nav a { display: none; }
+    }
+
+    @media print {
+      body { background: #fff; color:#111; }
+      .grid-bg, #matrix, header, .float-actions { display:none !important; }
+      .shell { width: 100%; }
+      .panel { box-shadow:none; border:1px solid #ddd; background:#fff; color:#111; }
+      .hero { min-height:auto; grid-template-columns:1fr; }
+      section { padding: 18px 0; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <div class="grid-bg"></div>
+
+  <div class="float-actions">
+    <button class="btn" id="themeBtn">切换主题</button>
+    <button class="btn" onclick="window.print()">导出 PDF</button>
+    <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到顶部</button>
+  </div>
+
+  <header class="shell">
+    <div class="brand">
+      <div class="logo">LTW</div>
+      <div class="brand-text">
+        <strong>刘天伟 · Interactive Resume</strong>
+        <span>vehicle_test_engineer.profile</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#about">简介</a>
+      <a href="#skills">技能栈</a>
+      <a href="#projects">项目</a>
+      <a href="#certs">证书</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="about">
+      <div class="panel hero-main reveal">
+        <span class="tag">&lt;BMS-HIL / CANoe / VeriStand / UDS&gt;</span>
+        <h1><span class="name">刘天伟</span><span class="glow">车载测试工程师</span></h1>
+        <p class="role">3 年新能源汽车 BMS HIL 测试经验，聚焦休眠唤醒、高压上下电、交流充电、热管理与热失控预警验证。</p>
+        <div class="typing" id="typing"></div>
+        <div class="contact" id="contact">
+          <div><span>Phone</span><strong>18795100227</strong></div>
+          <div><span>Email</span><strong>liu-tian-wei@outlook.com</strong></div>
+          <div><span>Target</span><strong>车载测试工程师</strong></div>
+          <div><span>Profile</span><strong>中共党员 · C1驾照6年</strong></div>
+        </div>
+      </div>
+
+      <aside class="panel hero-side reveal">
+        <div class="terminal">
+          <div class="term-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="term-body">
+            <div><b>$</b> load resume --candidate liu_tianwei</div>
+            <div><i>✓</i> BMS-HIL 测试经验：3 years</div>
+            <div><i>✓</i> 用例维护：630+ cases</div>
+            <div><i>✓</i> 工具链：CANoe / VeriStand / CAPL / Python</div>
+            <div><i>✓</i> 方向：新能源车载测试 / BMS 控制器验证</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong data-count="3">0</strong><span>年测试经验</span></div>
+          <div class="stat"><strong data-count="630">0</strong><span>+ 用例维护</span></div>
+          <div class="stat"><strong data-count="40">0</strong><span>% 用例复用提升</span></div>
+          <div class="stat"><strong data-count="90">0</strong><span>% 评审一次通过率</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="reveal">
+      <div class="section-title">
+        <h2>核心画像</h2>
+        <p>const candidate = { reliable, practical, hil_testing }</p>
+      </div>
+      <div class="cards">
+        <div class="panel card">
+          <h3>业务深度</h3>
+          <p>熟悉 BMS 从休眠唤醒、高压上下电、交流充电、热管理到热失控预警的完整测试链路，能覆盖正常、边界与故障类场景。</p>
+        </div>
+        <div class="panel card">
+          <h3>工程工具链</h3>
+          <p>掌握 CANoe Trace 采集与 DBC 信号核对，参与 NI / VeriStand 台架使用、信号核对、用例执行、版本回归验证。</p>
+        </div>
+        <div class="panel card">
+          <h3>脚本辅助</h3>
+          <p>能阅读并维护基础 CAPL / Python 脚本，用于简单报文发送、信号赋值、日志整理和数据统计，提高回归效率。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="section-title">
+        <h2>技能栈雷达</h2>
+        <p>hover / scroll animated skills</p>
+      </div>
+      <div class="skill-grid">
+        <div class="panel radar-wrap">
+          <svg width="330" height="330" viewBox="0 0 330 330" aria-label="技能雷达图">
+            <defs>
+              <radialGradient id="rg" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#5eead4" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.04" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(165 165)" stroke="rgba(94,234,212,.28)" fill="none">
+              <polygon points="0,-130 123,-40 76,105 -76,105 -123,-40" />
+              <polygon points="0,-100 95,-31 59,81 -59,81 -95,-31" />
+              <polygon points="0,-70 67,-22 41,57 -41,57 -67,-22" />
+              <line x1="0" y1="0" x2="0" y2="-130" />
+              <line x1="0" y1="0" x2="123" y2="-40" />
+              <line x1="0" y1="0" x2="76" y2="105" />
+              <line x1="0" y1="0" x2="-76" y2="105" />
+              <line x1="0" y1="0" x2="-123" y2="-40" />
+              <polygon id="radarPoly" points="0,-112 104,-34 61,84 -61,84 -96,-31" fill="url(#rg)" stroke="#5eead4" stroke-width="2" />
+            </g>
+            <g fill="currentColor" font-size="13" font-family="Microsoft YaHei, sans-serif" text-anchor="middle">
+              <text x="165" y="20">BMS-HIL</text>
+              <text x="305" y="120">CANoe/DBC</text>
+              <text x="250" y="297">VeriStand</text>
+              <text x="80" y="297">CAPL/Python</text>
+              <text x="27" y="120">UDS/DTC</text>
+            </g>
+          </svg>
+        </div>
+        <div class="panel card">
+          <div class="bars">
+            <div class="bar-row"><span><b>BMS-HIL 流程</b><em>90%</em></span><div class="bar"><div class="fill" data-w="90"></div></div></div>
+            <div class="bar-row"><span><b>CANoe / DBC / Trace</b><em>86%</em></span><div class="bar"><div class="fill" data-w="86"></div></div></div>
+            <div class="bar-row"><span><b>NI / VeriStand 台架</b><em>80%</em></span><div class="bar"><div class="fill" data-w="80"></div></div></div>
+            <div class="bar-row"><span><b>UDS / DTC 诊断</b><em>72%</em></span><div class="bar"><div class="fill" data-w="72"></div></div></div>
+            <div class="bar-row"><span><b>CAPL / Python 脚本维护</b><em>68%</em></span><div class="bar"><div class="fill" data-w="68"></div></div></div>
+          </div>
+          <div class="chip-list">
+            <span class="chip">休眠唤醒</span><span class="chip">高压上下电</span><span class="chip">交流充电</span><span class="chip">热管理</span><span class="chip">热失控预警</span><span class="chip">SOH 容量估算</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="section-title">
+        <h2>项目经历</h2>
+        <p>switch(project) { case 荣威D6; case 长安启源E07; }</p>
+      </div>
+      <div class="project-tabs">
+        <button class="btn tab active" data-tab="p1">荣威 D6</button>
+        <button class="btn tab" data-tab="p2">长安启源 E07</button>
+      </div>
+      <div class="panel project active" id="p1">
+        <div class="time-head"><h3>荣威 D6 · BMS HIL 测试工程师</h3><span class="badge">2025.01 ~ 2026.06 / 上海礼聪信息科技有限公司</span></div>
+        <p class="code-line"><span class="key">Project:</span> <span class="value">硬件在环测试方案，集成电池热模型与充电桩模拟单元，覆盖热安全与充电链路全流程验证。</span></p>
+        <ul>
+          <li>基于 NI / VeriStand 台架执行休眠唤醒、高压上下电、交流充电、热管理及热失控预警等功能用例。</li>
+          <li>依据功能规范维护 BMS-HIL 测试用例，覆盖正常流程、边界条件和故障注入场景，并根据版本迭代更新回归用例。</li>
+          <li>使用 CANoe 采集 Trace 并结合 DBC 查看 BMS 状态、继电器反馈、充电状态、故障等级及 DTC 相关信号。</li>
+          <li>模拟单体过温、温差过大、温升速率异常等场景，验证热失控预警、故障码记录 / 锁存及恢复逻辑。</li>
+          <li>维护基础 CAPL / Python 脚本，用于报文发送、信号统计、日志整理和部分回归场景辅助。</li>
+        </ul>
+        <div class="chip-list"><span class="chip">400+ 用例维护</span><span class="chip">用例复用率 +40%</span><span class="chip">漏测率降低</span></div>
+      </div>
+      <div class="panel project" id="p2">
+        <div class="time-head"><h3>长安启源 E07 · BMS HIL 测试工程师</h3><span class="badge">2023.07 ~ 2025.01 / 青岛育喆汽车工程技术</span></div>
+        <p class="code-line"><span class="key">Project:</span> <span class="value">BMS 整车硬件在环仿真测试，负责功能、上下高压、休眠唤醒、状态机、热管理 HIL 验证。</span></p>
+        <ul>
+          <li>根据系统需求编写并维护功能、边界和故障类测试用例。</li>
+          <li>围绕休眠唤醒和状态机跳转，验证充电、行车、故障、高低压切换等工况下的状态变化和时序一致性。</li>
+          <li>执行高压上下电流程验证，覆盖正常预充上电、行车上电、驻车下电和故障下电等场景。</li>
+          <li>通过模拟温度边界、传感器异常等输入，验证热失控预警、热管理请求和故障上报逻辑。</li>
+          <li>使用问题管理平台记录缺陷，补充 Trace / 日志证据，跟踪修复进度并完成版本回归。</li>
+        </ul>
+        <div class="chip-list"><span class="chip">230+ 用例维护</span><span class="chip">评审一次通过率 90%+</span><span class="chip">覆盖功能/边界/故障三类场景</span></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-title">
+        <h2>工作时间线</h2>
+        <p>timeline.log()</p>
+      </div>
+      <div class="timeline">
+        <div class="time-item">
+          <span class="time-dot"></span>
+          <div class="panel time-card">
+            <div class="time-head"><h3>上海礼聪信息科技有限公司</h3><span class="badge">2025.01 ~ 2026.06</span></div>
+            <p>荣威 D6 项目，聚焦热安全、交流充电、热失控预警、DTC 与 SOH 容量估算验证。</p>
+          </div>
+        </div>
+        <div class="time-item">
+          <span class="time-dot"></span>
+          <div class="panel time-card">
+            <div class="time-head"><h3>青岛育喆汽车工程技术</h3><span class="badge">2023.07 ~ 2025.01</span></div>
+            <p>长安启源 E07 项目，负责 BMS 上下高压、休眠唤醒、状态机、热管理 HIL 验证。</p>
+          </div>
+        </div>
+        <div class="time-item">
+          <span class="time-dot"></span>
+          <div class="panel time-card">
+            <div class="time-head"><h3>中国矿业大学银川学院（银川科技学院）</h3><span class="badge">本科 · 计算机科学与技术</span></div>
+            <p>计算机科学与技术，全日制本科。具备软件测试、网络工程、脚本维护与数据处理基础。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certs" class="reveal">
+      <div class="section-title">
+        <h2>证书与荣誉</h2>
+        <p>certifications.map(render)</p>
+      </div>
+      <div class="certs">
+        <div class="panel cert"><strong>华为 1+X</strong><span>网络工程师认证</span></div>
+        <div class="panel cert"><strong>HCIA-Datacom</strong><span>华为数通网络工程师</span></div>
+        <div class="panel cert"><strong>ICT 大赛</strong><span>宁夏区特等奖<br>网络赛道方向</span></div>
+        <div class="panel cert"><strong>ICT 全国赛</strong><span>全国三等奖<br>网络赛道方向</span></div>
+      </div>
+    </section>
+
+    <footer>
+      console.log("Resume rendered successfully · 刘天伟 · BMS-HIL Testing")
+    </footer>
+  </main>
+
+  <script>
+    const typingText = "function hire(candidate) { return candidate.BMS_HIL && candidate.CANoe && candidate.reliable; }";
+    const typing = document.getElementById("typing");
+    let ti = 0;
+    function typeLoop() {
+      typing.textContent = typingText.slice(0, ti++);
+      if (ti <= typingText.length) requestAnimationFrame(() => setTimeout(typeLoop, 35));
+    }
+    typeLoop();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          entry.target.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%");
+          entry.target.querySelectorAll("[data-count]").forEach(el => animateCount(el));
+        }
+      });
+    }, { threshold: 0.16 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    function animateCount(el) {
+      if (el.dataset.done) return;
+      el.dataset.done = "1";
+      const target = Number(el.dataset.count);
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 55));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = current;
+      }, 18);
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".project").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("light");
+    });
+
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+    const chars = "01CANBMSHILUDSDTC";
+    let drops = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const cols = Math.floor(canvas.width / 18);
+      drops = Array.from({length: cols}, () => Math.random() * canvas.height);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    function drawMatrix() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = "14px Consolas, monospace";
+      ctx.fillStyle = document.body.classList.contains("light") ? "rgba(8,145,178,.18)" : "rgba(94,234,212,.28)";
+      drops.forEach((y, i) => {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * 18, y);
+        drops[i] = y > canvas.height + Math.random() * 500 ? 0 : y + 18;
+      });
+      requestAnimationFrame(drawMatrix);
+    }
+    drawMatrix();
+  </script>
+</body>
+</html>
